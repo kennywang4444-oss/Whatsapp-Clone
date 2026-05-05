@@ -7,7 +7,7 @@
 .utama{
     width: 100%;
     height: 100vh;
-    background-color: #233867;
+    background: linear-gradient(135deg, #0F4C3A 0%, #075E54 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -23,7 +23,7 @@
 .utama-kiri{
     width: 31%;
     height: 90vh;
-    background-color: #0175C8;
+    background-color: #FFFFFF;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -44,7 +44,7 @@
 .kiri-atas{
     width: 100%;
     height: 8vh;
-    background-color: #0044A6;
+    background: linear-gradient(135deg, #00A884 0%, #008872 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -65,7 +65,7 @@
 }
 .atas-img p{
     margin-left: 5px;
-    color: aliceblue;
+    color: #FFFFFF;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -93,7 +93,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background-color: #0175C8;
+    background-color: #FFFFFF;
 }
 .bungkus-cari{
     width: 95%;
@@ -105,7 +105,7 @@
 .cari-bungkus{
     width: 88%;
     height: 4vh;
-    background-color: #0044A6;
+    background-color: #E8E8E8;
     border-radius: 10px;
     display: flex;
     justify-content: space-between;
@@ -126,7 +126,7 @@
     align-items: center;
 }
 ::placeholder{
-    color: aliceblue;
+    color: #999999;
     opacity: 0.7;
 }
 .cari-input input{
@@ -134,7 +134,7 @@
     height: 4vh;
     background: transparent;
     border: 0px;
-    color: aliceblue;
+    color: #000000;
     font-size: 16px;
     outline: none;
 }
@@ -166,7 +166,7 @@
     width: 100%;
     height: 8vh;
     min-height: 60px;
-    background-color: #0044A6;
+    background-color: #FFFFFF;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -176,7 +176,7 @@
     width: 100%;
     height: 8vh;
     min-height: 60px;
-    background-color: #0175C8;
+    background-color: #F5F5F5;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -184,7 +184,7 @@
 }
 .kotak-chat:hover,
 .kotak-chat1:hover{
-    background-color: #29ABCB;
+    background-color: #EAF6F5;
 }
 .chat-utama{
     width: 95%;
@@ -223,14 +223,14 @@
     overflow: hidden;
 }
 .chat-tengah h3{
-    color: aliceblue;
+    color: #000000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 14px;
 }
 .chat-tengah p{
-    color: aliceblue;
+    color: #666666;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -246,7 +246,7 @@
     align-items: center;
 }
 .chat-waktu p {
-    color: aliceblue;
+    color: #666666;
     font-size: 11px;
     opacity: 0.85;
     white-space: nowrap;
@@ -257,7 +257,7 @@
     width: 100%;
     height: 8vh;
     min-height: 56px;
-    background-color: #0044A6;
+    background: linear-gradient(135deg, #00A884 0%, #008872 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -282,14 +282,14 @@
     overflow: hidden;
 }
 .kanan-img h3{
-    color: aliceblue;
+    color: #FFFFFF;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 15px;
 }
 .online p {
-    color: aliceblue;
+    color: #FFFFFF;
     font-size: 12px;
     opacity: 0.8;
 }
@@ -329,8 +329,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    background-image: url(img/—Pngtree—abstract\ doodle\ art_13118592.png);
-    background-size: cover;
+    background: linear-gradient(135deg, #ECE5DD 0%, #F5F5F0 100%);
     overflow: hidden;
     min-height: 0;
 }
@@ -344,7 +343,7 @@
     justify-content: flex-start;
     align-items: stretch;
     min-height: 0;
-    color: aliceblue;
+    color: #000000;
     font-size: 16px;
 }
 .isi-chat-utama::-webkit-scrollbar {
@@ -365,7 +364,7 @@
     width: 100%;
     height: 8vh;
     min-height: 56px;
-    background-color: #0044A6;
+    background: linear-gradient(135deg, #00A884 0%, #008872 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -395,7 +394,7 @@
 .pesan-tengah{
     flex: 1;
     height: 42px;
-    background-color: #0175C8;
+    background-color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -434,7 +433,7 @@
     border: none;
     outline: none;
     font-size: 16px;
-    color: aliceblue;
+    color: #000000;
 }
 .pesan-kanan{
     width: 36px;
@@ -481,7 +480,7 @@
     display: none;
     background: none;
     border: none;
-    color: aliceblue;
+    color: #FFFFFF;
     font-size: 24px;
     cursor: pointer;
     padding: 0 8px;

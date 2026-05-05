@@ -1,3 +1,4 @@
+// DATA CHAT
 var chat = {
     "Kang Galon Komplek": [
         { t: "Om mau pesen galon?", s: 0, j: "14:28" },
@@ -7,46 +8,18 @@ var chat = {
     "Kang Wifi Indigo": [
         { t: "Bang wifi mati dari tadi", s: 1, j: "12:10" },
         { t: "Wifi Gangguan om lagi diperbaiki", s: 0, j: "12:13" }
-    ],
-    "Kang Bangunan": [
-        { t: "Kang tolong pasang keramik ya", s: 1, j: "10:18" },
-        { t: "Siap om laksanakan", s: 0, j: "10:20" }
-    ],
-    "Kang Utang": [
-        { t: "Halo bang apa kabar?", s: 0, j: "Kemarin" },
-        { t: "Baik ada apa?", s: 1, j: "Kemarin" },
-        { t: "pinjem 100 bang 😀", s: 0, j: "Kemarin" }
-    ],
-    "Masa Lalu": [
-        { t: "Kita ketemu ga?", s: 0, j: "30 Apr" },
-        { t: "gk app nanti aja ktemu", s: 1, j: "30 Apr" }
-    ],
-    "Mantan Temen": [
-        { t: "Masih inget aku ga?", s: 0, j: "29 Apr" },
-        { t: "Inget dong ada apa?", s: 1, j: "29 Apr" }
-    ],
-    "Pak RT": [
-        { t: "Bro agek tolong bantu umumke acara 17an", s: 0, j: "20 Apr" },
-        { t: "siap pak kabarke b kapan", s: 1, j: "20 Apr" }
-    ],
-    "Mantan Pak RT 10": [
-        { t: "y", s: 0, j: "18 Apr" }
-    ],
-    "Ibu Rt 23": [
-        { t: "kurang tau juga saya yaa", s: 0, j: "14 Apr" }
-    ],
-    "Kang Pasir": [
-        { t: "pasir satu mobil om", s: 1, j: "12 Feb" },
-    ],
-    "Marbot Masjid": [
-        { t: "jgn gitu lah broo", s: 0, j: "1 Jan" }
-    ],
-    "Kang Onar": [
-        { t: "ppp", s: 0, j: "12 Des" }
     ]
 };
 
+// ELEMENT
 var headerKanan = document.querySelector(".kanan-utama");
+var area = document.querySelector(".isi-chat-utama");
+var input = document.querySelector(".input-bawah input");
+var btnKirim = document.querySelector(".pesan-kanan img");
+
+var aktif = null;
+
+// TOMBOL KEMBALI (MOBILE)
 var btnKembali = document.createElement("button");
 btnKembali.className = "btn-kembali";
 btnKembali.innerHTML = "&#8592;";
@@ -56,36 +29,40 @@ btnKembali.onclick = function () {
     document.querySelector(".utama-kanan").classList.remove("aktif");
 };
 
-var area = document.querySelector(".isi-chat-utama");
-var input = document.querySelector(".input-bawah input");
-var aktif = null;
-
 area.classList.add("empty");
 
-// Pake AI
+// 🎨 WARNA RANDOM
+function randomColor() {
+    var warna = ["#dcf8c6", "#c6f8f1", "#f8e1c6", "#e1c6f8", "#c6d4f8"];
+    return warna[Math.floor(Math.random() * warna.length)];
+}
+
+// 💬 BUAT BUBBLE
 function buatBubble(m) {
     var kelas = m.s ? "bbl-kanan" : "bbl-kiri";
     var centang = m.s ? " ✔✔" : "";
-    return (
-        "<div class='bbl " + kelas + "'>" +
-            m.t +
-            "<div class='bbl-jam'>" + m.j + centang + "</div>" +
-        "</div>"
-    );
-}
-// End
+    var warna = m.s ? randomColor() : "#fff";
 
+    return `
+        <div class="bbl ${kelas}" style="background:${warna}">
+            ${m.t}
+            <div class="bbl-jam">${m.j}${centang}</div>
+        </div>
+    `;
+}
+
+// 📂 BUKA CHAT
 function bukaChat(el) {
     aktif = el.querySelector("h3").textContent;
+
     document.querySelector(".online h3").textContent = aktif;
-    document.querySelector(".img-img img").src = el.querySelector(".chat-img img").src;
+    document.querySelector(".img-img img").src =
+        el.querySelector(".chat-img img").src;
 
     var pesan = chat[aktif] || [];
     var html = "";
 
-    for (var i = 0; i < pesan.length; i++) {
-        html += buatBubble(pesan[i]);
-    }
+    pesan.forEach(p => html += buatBubble(p));
 
     area.innerHTML = html;
     area.classList.remove("empty");
@@ -94,6 +71,41 @@ function bukaChat(el) {
     document.querySelector(".utama-kanan").classList.add("aktif");
 }
 
+// 🤖 AUTO REPLY
+var balasanRandom = [
+    "Siap bang 👍",
+    "Otw ya 🚀",
+    "Bentar lagi 😄",
+    "Waduh menarik 🤔",
+    "Gaskeun 🔥",
+    "Siap laksanakan 🫡",
+    "Haha 😂",
+    "Oke deal 👌"
+];
+
+function autoReply() {
+    if (!aktif) return;
+
+    var teks = balasanRandom[Math.floor(Math.random() * balasanRandom.length)];
+
+    var jam = new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    setTimeout(() => {
+        chat[aktif].push({ t: teks, s: 0, j: jam });
+
+        area.insertAdjacentHTML(
+            "beforeend",
+            buatBubble({ t: teks, s: 0, j: jam })
+        );
+
+        area.scrollTop = area.scrollHeight;
+    }, 800 + Math.random() * 1500);
+}
+
+// 📤 KIRIM PESAN
 function kirim() {
     var t = input.value.trim();
     if (!t || !aktif) return;
@@ -104,22 +116,32 @@ function kirim() {
     });
 
     if (!chat[aktif]) chat[aktif] = [];
+
     chat[aktif].push({ t: t, s: 1, j: j });
 
-    area.insertAdjacentHTML("beforeend", buatBubble({ t: t, s: 1, j: j }));
+    area.insertAdjacentHTML(
+        "beforeend",
+        buatBubble({ t: t, s: 1, j: j })
+    );
+
     area.scrollTop = area.scrollHeight;
     input.value = "";
+
+    autoReply(); // 🔥 auto balas
 }
 
+// EVENT LISTENER CHAT LIST
 var kotakChats = document.querySelectorAll(".kotak-chat, .kotak-chat1");
-for (var i = 0; i < kotakChats.length; i++) {
-    kotakChats[i].onclick = function () {
+kotakChats.forEach(el => {
+    el.onclick = function () {
         bukaChat(this);
     };
-}
+});
 
-input.onkeydown = function (e) {
+// ENTER = KIRIM
+input.addEventListener("keydown", function (e) {
     if (e.key === "Enter") kirim();
-};
+});
 
-document.querySelector(".pesan-kanan img").onclick = kirim;
+// KLIK ICON KIRIM
+btnKirim.onclick = kirim;
